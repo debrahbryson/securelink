@@ -121,7 +121,7 @@ class Peer:
         self.sock = self.server = None
 
 
-# ---------------------------------------------------------------- GUI
+
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
@@ -177,7 +177,7 @@ class App(ctk.CTk):
         self.after(500, self._pulse)
         self.protocol("WM_DELETE_WINDOW", self._close)
 
-    # ------------------------------------------------------- sidebar
+    
     def _label(self, parent, text):
         ctk.CTkLabel(parent, text=text, font=self.f_cap, text_color=MUTED
                      ).pack(padx=22, pady=(16, 5), anchor="w")
@@ -257,7 +257,7 @@ class App(ctk.CTk):
         self.theme.select()
         self.theme.pack(anchor="w")
 
-    # ---------------------------------------------------------- main
+    
     def _main(self):
         m = ctk.CTkFrame(self, fg_color="transparent")
         m.grid(row=0, column=1, sticky="nsew", padx=8, pady=16)
@@ -325,7 +325,7 @@ class App(ctk.CTk):
         self.wire.tag_config("rx", foreground=GOOD)
         self.wire.tag_config("plain", foreground=WARN)
 
-    # ----------------------------------------------------- UI helpers
+    
     def _wrap(self):
         w = self.chat.winfo_width()
         return max(240, int(w * 0.62)) if w > 50 else 420
@@ -414,7 +414,7 @@ class App(ctk.CTk):
     def _mode_changed(self, value):
         self.host.configure(state="disabled" if value == "Receiver" else "normal")
 
-    # ------------------------------------------------------- actions
+    
     def _toggle(self):
         if self.peer:
             return self._stop()
